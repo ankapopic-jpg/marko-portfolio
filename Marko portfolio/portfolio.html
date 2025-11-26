@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKO Photography - Portfolio</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #111;
+  color: #eee;
+  text-align: center;
+  padding-top: 80px;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background-color: #111;
+  z-index: 1000;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+h2 {
+  margin-top: 50px;
+}
+
+/* Centrirana galerija po redovima */
+.gallery-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* centriranje po redovima */
+  gap: 10px;
+  margin: 20px auto;
+  max-width: calc(8 * 150px + 7 * 10px); /* max 8 slika po redu */
+}
+
+.gallery-section img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.gallery-section img:hover {
+  transform: scale(1.05);
+}
+
+/* Lightbox sa X dugmetom */
+#lightbox {
+  position: fixed;
+  display: none;
+  top:0; left:0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  flex-direction: column;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  margin-top: 20px;
+}
+
+#lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 2100;
+}
+
+#lightbox-close:hover {
+  color: #ff4444;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="prints.html">Prints</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<h1>Portfolio</h1>
+
+<section>
+  <h2>Landscape</h2>
+  <div class="gallery-section" id="landscape-gallery"></div>
+</section>
+
+<section>
+  <h2>Street</h2>
+  <div class="gallery-section" id="street-gallery"></div>
+</section>
+
+<div id="lightbox">
+  <span id="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<script>
+const albumsData = {
+  "landscape": [
+    "landscape1.jpg","landscape2.jpg","landscape3.jpg","landscape4.jpg",
+    "landscape5.jpg","landscape6.jpg","landscape7.jpg","landscape8.jpg",
+    "landscape9.jpg","landscape10.jpg","landscape11.jpg","landscape12.jpg",
+    "landscape13.jpg"
+  ],
+  "street": [
+    "street1.jpg","street2.jpg","street3.jpg","street4.jpg","street5.jpg","street6.jpg","street7.jpg","street8.jpg"
+  ]
+};
+
+for (const album in albumsData) {
+  const gallery = document.getElementById(album + '-gallery');
+  albumsData[album].forEach(image => {
+    const img = document.createElement('img');
+    img.src = 'images/' + album + '/' + image;
+    img.alt = image;
+    img.onclick = function() {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      lbImg.src = this.src;
+      lb.style.display = 'flex';
+    };
+    gallery.appendChild(img);
+  });
+}
+
+// X dugme za zatvaranje lightboxa
+const lightbox = document.getElementById('lightbox');
+const lightboxClose = document.getElementById('lightbox-close');
+
+lightboxClose.onclick = function() {
+  lightbox.style.display = 'none';
+};
+</script>
+
+</body>
+</html>

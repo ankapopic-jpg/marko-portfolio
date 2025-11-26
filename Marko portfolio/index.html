@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARKO Photography</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #111;
+    color: #eee;
+    text-align: center;
+    min-height: 100vh;
+    margin-left: 23%;
+    margin-right: 23%;
+  }
+
+  /* SIDE IMAGE PANELS */
+  .side-image {
+    position: fixed;
+    top: 0;
+    width: 23%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    z-index: -1;
+  }
+
+  /* LEFT IMAGE — only inner corners rounded */
+  .side-image.left {
+    left: 0;
+    background-image: url('images/left.jpg');
+    border-top-right-radius: 80px;
+    border-bottom-right-radius: 80px;
+  }
+
+  /* RIGHT IMAGE — only inner corners rounded */
+  .side-image.right {
+    right: 0;
+    background-image: url('images/right.jpg');
+    border-top-left-radius: 80px;
+    border-bottom-left-radius: 80px;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 23%;
+    width: 54%;
+    height: 80px;
+    background-color: #111;
+    padding: 20px 0;
+    z-index: 1000;
+  }
+
+  nav a {
+    color: #eee;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .hero-wrapper {
+    padding-top: 80px;
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-content {
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  .hero-content h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-content a {
+    padding: 10px 20px;
+    background-color: #eee;
+    color: #111;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .footer-wrapper {
+    padding: 40px 0;
+  }
+
+  footer section {
+    margin: 20px auto;
+    max-width: 600px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SIDE IMAGES -->
+<div class="side-image left"></div>
+<div class="side-image right"></div>
+
+<header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="about.html">About</a>
+    <a href="prints.html">Prints</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="hero-wrapper">
+  <div class="hero-content">
+    <h1>Landscape & Street Photography</h1>
+    <p>Selected work — high-resolution photography for print. Explore landscapes, street scenes, and travel imagery for both digital viewing and fine art reproduction.</p>
+    <a href="portfolio.html">View Portfolio</a>
+  </div>
+</div>
+
+<div class="footer-wrapper">
+  <footer>
+    <section>
+      <h2>About</h2>
+      <p>I am a passionate nature enthusiast and photographer, devoted to capturing the beauty of landscapes and the vibrant energy of street life.</p>
+    </section>
+
+    <section>
+      <h2>Prints</h2>
+      <p>Fine-art prints available upon request</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>email: anka.popic@gmail.com</p>
+    </section>
+
+    <p>© MarcoPhotographer — travel&street photography</p>
+  </footer>
+</div>
+
+</body>
+</html>
